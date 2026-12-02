@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Manage Gallery | Admin</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <!-- API KEY LOGIN -->
+  <main id="loginScreen" class="login-screen">
+    <section class="login-card">
+      <div class="login-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"></rect><path d="M8 10V7a4 4 0 0 1 8 0v3"></path></svg>
+      </div>
+      <p class="eyebrow">Administration</p>
+      <h1>Gallery Dashboard</h1>
+      <p class="muted login-description">Enter your API key to access the gallery manager.</p>
+
+      <form id="loginForm" class="form-stack">
+        <label for="apiKey">API Key</label>
+        <input id="apiKey" type="password" placeholder="Enter your API key" autocomplete="off" required>
+        <p id="loginError" class="message error hidden" role="alert"></p>
+        <button id="connectButton" class="button button-gold" type="submit">Access Dashboard</button>
+      </form>
+      <p class="login-footnote">Secure Gallery Management</p>
+    </section>
+  </main>
+
+  <!-- ADMIN DASHBOARD -->
+  <main id="dashboard" class="dashboard hidden">
+    <div class="container">
+      <header class="page-header">
+        <div>
+          <p class="eyebrow">Dashboard</p>
+          <h1>Manage Gallery</h1>
+          <p id="galleryCount" class="muted count-text">0 gallery items published</p>
+        </div>
+        <div class="header-actions">
+          <button id="refreshButton" class="button button-outline" type="button">
+            <span class="refresh-symbol" aria-hidden="true">↻</span> Refresh
+          </button>
+<a href="https://www.extensionsbyv.sr/admin/portfolio" class="button button-outline">
+  Portfolio
+</a>
+        </div>
+      </header>
+
+      <div id="globalError" class="message error hidden" role="alert"></div>
+      <div id="globalSuccess" class="message success hidden" role="status"></div>
+
+      <div class="dashboard-grid">
+        <!-- CREATE FORM -->
+        <section class="create-column">
+          <div class="panel create-panel">
+            <h2><span class="gold-symbol">＋</span> New Gallery Item</h2>
+            <p class="muted panel-description">Add a title and upload up to six images.</p>
+
+            <form id="galleryForm" class="form-stack">
+              <div>
+                <label for="galleryTitle">Gallery Title <span class="required">*</span></label>
+                <input id="galleryTitle" type="text" maxlength="150"
+                       placeholder="e.g. Our Latest Projects" required>
+              </div>
+
+              <div>
+                <div class="upload-heading">
+                  <label>Images <span class="required">*</span></label>
+                  <span id="imageCount" class="muted small-text">0/6</span>
+                </div>
+                <input id="imageInput" type="file" accept="image/jpeg,image/png,image/webp,image/gif" multiple hidden>
+                <div id="imagePreviewGrid" class="preview-grid">
+                  <button id="addImageButton" class="add-image-tile" type="button">
+                    <span class="upload-icon" aria-hidden="true">⇧</span>
+                    <span>Add Image</span>
+                  </button>
+                </div>
+                <p class="hint">JPG, PNG, WEBP or GIF. Maximum 10 MB per image.</p>
+              </div>
+
+              <p id="formError" class="message error hidden" role="alert"></p>
+              <button id="publishButton" class="button button-gold publish-button" type="submit">
+                <span aria-hidden="true">＋</span> Publish Gallery Item
+              </button>
+            </form>
+          </div>
+        </section>
+
+        <!-- EXISTING ITEMS -->
+        <section class="gallery-column">
+          <div class="gallery-heading">
+            <h2>Published Gallery</h2>
+            <span id="itemCount" class="muted small-text">0 items</span>
+          </div>
+          <div id="galleryList" class="gallery-list">
+            <div class="empty-state">
+              <div class="empty-icon" aria-hidden="true">▧</div>
+              <h3>No gallery items yet</h3>
+              <p>Add your first gallery item using the form.</p>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <div id="loadingOverlay" class="loading-overlay hidden" aria-live="polite">
+    <div class="loading-spinner"></div>
+    <span id="loadingText">Loading...</span>
+  </div>
+</body>
+</html>
